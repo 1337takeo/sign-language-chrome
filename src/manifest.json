@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Sign Language Captions (experimental)",
+  "version": "0.0.0",
+  "description": "Experimental sign language overlay for captioned videos. Not an interpreter.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
