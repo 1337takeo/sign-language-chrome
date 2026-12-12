@@ -1,5 +1,8 @@
 # Architecture
 
+First target: English captions to American Sign Language (ASL). Other languages later, behind the same interfaces.
+ASL has its own grammar and is not signed English.
+
 Flow: `<video>` captions -> cue text -> glosses -> sign clips -> overlay synced to the video.
 
 ```
@@ -9,7 +12,7 @@ src/
   translate/  text -> gloss list (pure functions)
   lexicon/    Lexicon interface: lookup(gloss) -> clip | undefined; JSON dummy lexicon
   render/     play clips on a canvas; fingerspelling fallback
-  options/    on/off, language, overlay size and position
+  options/    on/off, overlay size and position
 tests/
 ```
 
