@@ -5,7 +5,7 @@ Take the first unchecked item. Acceptance for every item: `npm run check` passes
 - [x] B2 Cue reader: detect videos (also added later), emit caption cue changes from textTracks. Point: unit tests with fake tracks.
 - [x] B3 Text to gloss: normalise, tokenise, drop fillers, English to ASL gloss table. Point: table-driven tests.
 - [x] B4 Lexicon and dummy data: interface, JSON lexicon with about 20 dummy ASL glosses and a dummy one-handed fingerspelling alphabet. Point: tests for hit, miss, fallback.
-- [ ] B5 Renderer: canvas player with queue and lag dropping. Point: tests for timing logic.
+- [x] B5 Renderer: canvas player with queue and lag dropping. Point: tests for timing logic.
 - [ ] B6 Overlay: draggable, resizable, labelled "experimental, not an interpreter", follows play, pause, seek, rate and fullscreen. Point: wired end to end.
 - [ ] B7 Options page and toolbar toggle, stored in chrome.storage. Point: tests for settings defaults.
 - [ ] B8 YouTube caption adapter. Point: test with a saved DOM snippet written for this repo.
