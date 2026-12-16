@@ -1,11 +1,11 @@
 import { watchCues, watchVideos, type VideoLike } from "./cues.ts";
+import { mountOverlay } from "./overlay.ts";
 
 watchVideos(
   document,
   (video: VideoLike) => {
-    watchCues(video, () => {
-      // consumed by the translate pipeline in a later step
-    });
+    const overlay = mountOverlay(video as HTMLVideoElement & VideoLike);
+    watchCues(video, overlay.onText);
   },
   (cb) => new MutationObserver(cb),
   document.documentElement,
