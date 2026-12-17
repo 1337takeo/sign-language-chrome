@@ -3,6 +3,10 @@
   "name": "Sign Language Captions (experimental)",
   "version": "0.0.0",
   "description": "Experimental sign language overlay for captioned videos. Not an interpreter.",
+  "permissions": ["storage"],
+  "action": { "default_title": "Toggle sign overlay" },
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
   "content_scripts": [
     {
       "matches": ["<all_urls>"],

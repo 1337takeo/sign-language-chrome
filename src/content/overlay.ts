@@ -6,11 +6,15 @@ import { dummyLexicon } from "../lexicon/dummy.ts";
 import { createPlayer } from "../render/player.ts";
 import { syncPlayer } from "./sync.ts";
 import type { VideoLike } from "./cues.ts";
+import { DEFAULT_SETTINGS, cornerPosition, type Settings } from "../options/settings.ts";
 
 const LABEL = "Experimental, not an interpreter";
 
 /** Mount an overlay for one video. Returns the cue handler and a stop function. */
-export function mountOverlay(video: HTMLVideoElement & VideoLike): {
+export function mountOverlay(
+  video: HTMLVideoElement & VideoLike,
+  settings: Settings = DEFAULT_SETTINGS,
+): {
   onText(text: string): void;
   stop(): void;
 } {
@@ -32,7 +36,8 @@ export function mountOverlay(video: HTMLVideoElement & VideoLike): {
   box.append(label, canvas, grip);
 
   const viewport = (): Size => ({ w: window.innerWidth, h: window.innerHeight });
-  let rect: Rect = fitRect({ x: window.innerWidth - 260, y: window.innerHeight - 280, w: 240, h: 240 }, viewport());
+  const start0 = cornerPosition(settings.corner, settings.size, window.innerWidth, window.innerHeight);
+  let rect: Rect = fitRect({ ...start0, w: settings.size, h: settings.size }, viewport());
   const place = () => {
     rect = fitRect(rect, viewport());
     box.style.left = `${rect.x}px`;
