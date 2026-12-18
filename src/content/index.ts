@@ -1,4 +1,5 @@
 import { watchCues, watchVideos, type VideoLike } from "./cues.ts";
+import { isYouTube, watchYouTubeCaptions } from "./adapters/youtube.ts";
 import { mountOverlay } from "./overlay.ts";
 import { DEFAULT_SETTINGS, loadSettings, normalizeSettings, type Settings } from "../options/settings.ts";
 
@@ -8,7 +9,13 @@ const active = new Map<VideoLike, { stopCues(): void; stopOverlay(): void }>();
 function start(video: VideoLike) {
   if (!settings.enabled || active.has(video)) return;
   const overlay = mountOverlay(video as HTMLVideoElement & VideoLike, settings);
-  active.set(video, { stopCues: watchCues(video, overlay.onText), stopOverlay: overlay.stop });
+  const el = video as HTMLVideoElement;
+  // YouTube draws captions in the player DOM, so read them from there.
+  const player = isYouTube(location.hostname) ? el.closest(".html5-video-player") : null;
+  const stopCues = player
+    ? watchYouTubeCaptions(player, overlay.onText, (cb) => new MutationObserver(cb))
+    : watchCues(video, overlay.onText);
+  active.set(video, { stopCues, stopOverlay: overlay.stop });
 }
 
 function stopAll() {
