@@ -9,4 +9,4 @@ Take the first unchecked item. Acceptance for every item: `npm run check` passes
 - [x] B6 Overlay: draggable, resizable, labelled "experimental, not an interpreter", follows play, pause, seek, rate and fullscreen. Point: wired end to end.
 - [x] B7 Options page and toolbar toggle, stored in chrome.storage. Point: tests for settings defaults.
 - [x] B8 YouTube caption adapter. Point: test with a saved DOM snippet written for this repo.
-- [ ] B9 Demo page with a captioned local video element, README install steps (load unpacked), CI workflow running `npm run check`. Point: README steps match the build output.
+- [x] B9 Demo page with a captioned local video element, README install steps (load unpacked), CI workflow running `npm run check`. Point: README steps match the build output.

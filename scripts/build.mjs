@@ -16,3 +16,4 @@ await build({
 });
 await cp("src/manifest.json", "dist/manifest.json");
 await cp("src/options/options.html", "dist/options.html");
+await cp("demo", "dist/demo", { recursive: true });
